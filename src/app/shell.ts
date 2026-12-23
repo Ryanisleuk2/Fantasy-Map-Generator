@@ -23,6 +23,8 @@ export function initShell(): void {
   window.addEventListener("vite:preloadError", onChunkLoadError);
   addDragToUpload();
   initAssistantBubble();
+  if (new URLSearchParams(location.search).get("studio") === "1")
+    window.addEventListener("map:generated", () => void import("./studio").then(m => m.initStudio()), { once: true });
 
   if (!isLocalhost() && !isElectron()) window.onbeforeunload = () => t("Are you sure you want to navigate away?");
   if (isElectron()) removeWebOnlyControls();

@@ -1,0 +1,52 @@
+#atlasStudio {
+ --ink:#153c39;
+ --paper:#fffcf4;
+ --edge:#153c3926;
+ --jade:#146758;
+ position:fixed;inset:0;pointer-events:none;z-index:5;
+ color:var(--ink);font:500 14px/1.35 "Segoe UI",sans-serif;
+}
+#atlasStudio [hidden],#atlasStudio[hidden],#atlasStudio.folded nav,#atlasStudio.folded header>:not(#atlasFold){display:none}
+#atlasStudio :is(header,nav,aside,output){
+ position:absolute;pointer-events:auto;background:var(--paper);border:1px solid var(--edge);
+ box-shadow:0 3px 14px #152f3329;border-radius:13px;padding:8px;
+}
+#atlasStudio header{top:12px;left:54px;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 90px);overflow:auto;background:var(--ink);color:#fff}
+#atlasStudio strong{font: bold 21px Georgia,serif;letter-spacing:-.6px;padding:0 14px 0 7px;white-space:nowrap}
+#atlasStudio em{color:#efc785;font-weight:400}
+#atlasStudio nav,#atlasStudio aside{top:80px;max-height:calc(100dvh - 145px);overflow:auto}
+#atlasStudio nav{left:14px;width:154px}
+#atlasStudio aside{right:14px;width:min(264px,65vw);padding:16px}
+#atlasStudio button,#atlasStudio input{
+ box-sizing:border-box;display:flex;align-items:center;gap:10px;justify-content:flex-start;
+ font:inherit;font-weight:600;line-height:20px;white-space:nowrap;width:100%;height:auto;
+ background:none;color:inherit;padding:8px 11px;margin:0;border:none;border-radius:7px;cursor:pointer;
+ text-shadow:none;box-shadow:none;text-transform:none;overflow:hidden;
+}
+#atlasStudio button:hover{background:#e2ede6;color:var(--ink)}
+#atlasStudio header button{width:auto;color:#fff}
+#atlasStudio header button:hover{background:#ffffff24}
+#atlasStudio button[aria-pressed=true],#atlasStudio button.primary{background:var(--jade);color:white}
+#atlasStudio header button[aria-pressed=true]{background:#f1ce95;color:var(--ink)}
+#atlasStudio button:focus-visible,#atlasStudio input:focus-visible{outline:2px solid #d5983c}
+#atlasStudio svg{position:static;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#atlasStudio small{display:block;color:#56746e;font:bold 10px sans-serif;text-transform:uppercase;letter-spacing:1.5px;padding:13px 10px 6px;border-top:1px solid var(--edge);margin-top:5px}
+#atlasStudio aside small{border:none;margin:0 28px 16px 0;padding:7px 0}
+#atlasStudio #atlasClose{float:right;width:auto;font-size:20px;padding:4px 8px}
+#atlasStudio input{background:#fff;border:1px solid var(--edge);padding:8px;margin:4px 0 14px;cursor:text}
+#atlasStudio form{margin:0 0 10px;padding-bottom:14px;border-bottom:1px solid var(--edge)}
+#atlasStudio .primary{justify-content:center}
+#atlasStudio output{bottom:38px;left:50%;transform:translateX(-50%);padding:10px 17px;pointer-events:none}
+#viewbox.atlasTarget,#viewbox.atlasTarget *{cursor:crosshair!important}
+@media(max-width:740px){
+ #atlasStudio header{left:42px;max-width:calc(100vw - 70px)}
+ #atlasStudio strong{display:none}
+ #atlasStudio nav{width:128px;left:6px}
+ #atlasStudio aside{right:6px}
+ #atlasStudio output{left:auto;right:6px;max-width:52vw;transform:none}
+}
+#atlasStudio .atlasZoom{position:absolute;bottom:40px;right:60px;display:flex;background:var(--paper);pointer-events:auto;border:1px solid var(--edge);border-radius:10px;padding:3px}
+#atlasStudio.folded .atlasZoom{display:none}
+#atlasStudio .atlasZoom button{width:auto;font-size:16px}
+#atlasStudio button.primary:hover{background:#0d4c43}
+@media(max-width:740px){#atlasStudio .atlasZoom{display:none}}
